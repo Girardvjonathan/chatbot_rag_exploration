@@ -1,0 +1,22 @@
+[project]
+name = "chatbot-rag-exploration"
+version = "0.1.0"
+description = "A local PoC RAG chatbot using technical PDFs"
+readme = "README.md"
+requires-python = ">=3.10, <3.13"
+dependencies = [
+    "chromadb",
+    "gradio",
+    "langchain",
+    "langchain-anthropic",
+    "langchain-chroma",
+    "langchain-community",
+    "langchain-huggingface",
+    "pdfplumber",
+    "python-dotenv",
+    "sentence-transformers>=2.7.0",
+    "onnxruntime<1.24",
+    "torch<2.3.0",
+    "numpy<2",
+    "transformers<4.45.0",
+]
