@@ -28,7 +28,7 @@ retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
 
 # 2. Initialize LLM
 # Note: We are using Gemini as the LLM provider
-llm = ChatGoogleGenerativeAI(model="gemini-2.5-pro", temperature=0)
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
 
 # 3. Setup Prompts and Chains
 contextualize_q_system_prompt = (
