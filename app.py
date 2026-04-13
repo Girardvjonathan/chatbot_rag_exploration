@@ -3,9 +3,9 @@ import gradio as gr
 from dotenv import load_dotenv
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
-from langchain_anthropic import ChatAnthropic
-from langchain.chains import create_history_aware_retriever, create_retrieval_chain
-from langchain.chains.combine_documents import create_stuff_documents_chain
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_classic.chains import create_history_aware_retriever, create_retrieval_chain
+from langchain_classic.chains.combine_documents import create_stuff_documents_chain
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage, AIMessage
 
@@ -27,8 +27,8 @@ vectorstore = Chroma(
 retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
 
 # 2. Initialize LLM
-# Note: Claude 3.5 Sonnet is currently the standard latest Anthropic Sonnet model accessible
-llm = ChatAnthropic(model="claude-3-latest", temperature=0)
+# Note: We are using Gemini as the LLM provider
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-pro", temperature=0)
 
 # 3. Setup Prompts and Chains
 contextualize_q_system_prompt = (
